@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Academic | Eng. Yona Martin - Civil Engineer | KOSA Ltd</title>
+    
+    <!-- Google Fonts & Core Libraries -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Space Grotesk', 'Poppins', sans-serif;
+            background: #0A0F1E;
+            color: #F1F5F9;
+            overflow-x: hidden;
+        }
+        
+        /* CSS Variables - Modern Dark/Light System */
+        :root {
+            --bg-primary: #08112b;
+            --bg-secondary: #0b1a36;
+            --bg-card: rgba(15, 23, 42, 0.82);
+            --bg-glass: rgba(15, 23, 42, 0.68);
+            --primary-blue: #1D4ED8;
+            --primary-cyan: #0EA5E9;
+            --primary-purple: #8B5CF6;
+            --accent-gold: #F59E0B;
+            --text-primary: #F8FAFC;
+            --text-muted: #A1B5CE;
+            --border-glow: rgba(14, 165, 233, 0.28);
+            --shadow-glow: 0 0 32px rgba(14, 165, 233, 0.18);
+            --shadow-card: 0 22px 44px rgba(0, 0, 0, 0.28);
+            --gradient-primary: linear-gradient(135deg, #1D4ED8, #0EA5E9);
+            --gradient-secondary: linear-gradient(135deg, #8B5CF6, #0EA5E9);
+            --bg-primary-rgb: 8, 17, 43;
+        }
+        
+        /* Light Theme */
+        [data-theme="light"] {
+            --bg-primary: #F8FAFC;
+            --bg-secondary: #E2E8F0;
+            --bg-card: rgba(255, 255, 255, 0.95);
+            --bg-glass: rgba(255, 255, 255, 0.78);
+            --primary-blue: #1D4ED8;
+            --primary-cyan: #0EA5E9;
+            --text-primary: #0F172A;
+            --text-muted: #64748B;
+            --border-glow: rgba(30, 144, 255, 0.18);
+            --shadow-card: 0 20px 40px rgba(15, 23, 42, 0.08);
+            --bg-primary-rgb: 248, 250, 252;
+        }
+        
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        
+        /* Theme-aware text contrast */
+        .text-muted {
+            color: var(--text-muted) !important;
+        }
+        .testimonial-quote {
+            color: var(--text-primary);
+        }
+        
+        /* Animated Background Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 25%, rgba(14, 165, 233, 0.08) 0%, transparent 40%),
+                        radial-gradient(circle at 82% 72%, rgba(59, 130, 246, 0.05) 0%, transparent 45%);
+            pointer-events: none;
+            z-index: -2;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: rgba(var(--bg-primary-rgb, 10, 15, 30), 0.95);
+            backdrop-filter: blur(18px);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border-glow);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .navbar.scrolled {
+            padding: 0.7rem 2rem;
+            background: rgba(var(--bg-primary-rgb, 10, 15, 30), 0.98);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+        
+        .navbar-brand i {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-right: 8px;
+        }
+        
+        .nav-link {
+            font-weight: 600;
+            color: var(--text-primary) !important;
+            margin: 0 0.75rem;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-cyan) !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 70%;
+        }
+        
+        /* Theme Toggle */
+        .theme-toggle {
+            position: relative;
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glow);
+            border-radius: 50px;
+            width: 50px;
+            height: 50px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 1rem;
+        }
+        
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-glow);
+        }
+        
+        .theme-toggle i {
+            font-size: 1.2rem;
+            color: var(--primary-cyan);
+            transition: transform 0.3s;
+        }
+        
+        /* Page Header */
+        .page-header {
+            height: 50vh;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+        
+        .page-header .container {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+        
+        .page-header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .page-header h1 span {
+            color: var(--primary-cyan);
+        }
+        
+        .page-header .lead {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+        }
+        
+        /* Buttons */
+        .btn-primary-custom {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 32px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.5);
+            color: white;
+        }
+        
+        .btn-outline-custom {
+            background: transparent;
+            border: 1.5px solid var(--primary-cyan);
+            color: var(--primary-cyan);
+            border-radius: 50px;
+            padding: 12px 32px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-outline-custom:hover {
+            background: var(--primary-cyan);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Sections */
+        .section {
+            padding: 80px 0;
+            position: relative;
+        }
+        
+        .section-alt {
+            background: rgba(5, 21, 16, 0.3);
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 70px;
+            height: 3px;
+            background: var(--primary-cyan);
+            border-radius: 2px;
+        }
+        
+        .text-center .section-title::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Education Cards */
+        .education-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glow);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .education-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-cyan);
+        }
+        
+        .education-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary-cyan);
+        }
+        
+        .education-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(6, 182, 212, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .education-icon i {
+            font-size: 2rem;
+            color: var(--primary-cyan);
+        }
+        
+        .education-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-cyan);
+        }
+        
+        .education-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+        
+        .education-card .institution {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .education-card .description {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        
+        .education-card .badge-year {
+            display: inline-block;
+            background: rgba(6, 182, 212, 0.3);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-top: 1rem;
+            color: var(--primary-cyan);
+        }
+        
+        /* Stats */
+        .stat-box {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid var(--border-glow);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-cyan);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-cyan);
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--primary-cyan);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+            padding-left: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -0.5rem;
+            top: 0;
+            width: 1rem;
+            height: 1rem;
+            background: var(--primary-cyan);
+            border-radius: 50%;
+        }
+        
+        .timeline-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-cyan);
+        }
+        
+        .timeline-item p {
+            color: var(--text-muted);
+            margin-bottom: 0;
+        }
+        
+        /* Certifications */
+        .cert-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glow);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .cert-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-cyan);
+        }
+        
+        .cert-card i {
+            font-size: 2rem;
+            color: var(--primary-cyan);
+            margin-bottom: 1rem;
+        }
+        
+        .cert-card h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .cert-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        /* Social Icons */
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: rgba(6, 182, 212, 0.15);
+            border-radius: 50%;
+            color: var(--primary-cyan);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            margin: 0 0.4rem;
+            border: 1px solid var(--border-glow);
+            text-decoration: none;
+        }
+        
+        .social-icon:hover {
+            background: var(--gradient-primary);
+            color: white;
+            transform: translateY(-4px);
+        }
+        
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: #25D366;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            z-index: 999;
+            animation: pulse 2s infinite;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            animation: none;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4); }
+            50% { transform: scale(1.08); box-shadow: 0 5px 30px rgba(37, 211, 102, 0.7); }
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid var(--border-glow);
+        }
+        
+        .whatsapp-link {
+            color: var(--primary-cyan);
+            text-decoration: none;
+        }
+        
+        .whatsapp-link:hover {
+            color: #25D366;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 { font-size: 2.2rem; }
+            .section-title { font-size: 1.8rem; }
+            .navbar { padding: 0.8rem 1rem; }
+            .section { padding: 60px 0; }
+            .stat-number { font-size: 1.8rem; }
+            .education-card { padding: 1.5rem; }
+            .timeline { padding-left: 1rem; }
+            .timeline-item { padding-left: 1rem; }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top" id="navbar">
+    <div class="container">
+        <a class="navbar-brand" href="index.html"><i class="fas fa-hard-hat"></i>Eng. Yona <span>Martin</span></a>
+        <div class="d-flex align-items-center">
+            <button id="themeToggle" class="theme-toggle" title="Toggle Theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html" target="_blank">About</a></li>
+                <li class="nav-item"><a class="nav-link active" href="academic.html" target="_blank">Academic</a></li>
+                <li class="nav-item"><a class="nav-link" href="portfolio.html" target="_blank">Portfolio</a></li>
+                <li class="nav-item"><a class="nav-link" href="testimonials.html" target="_blank">Testimonials</a></li>
+                <li class="nav-item"><a class="nav-link" href="software.html" target="_blank">Software</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html" target="_blank">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="page-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8" data-aos="fade-up">
+                <h1>Academic <span>Journey</span></h1>
+                <p class="lead">Education, Qualifications & Professional Development</p>
+                <div class="mt-4">
+                    <a href="#education" class="btn-primary-custom me-3">View Degrees</a>
+                    <a href="contact.html" class="btn-outline-custom">Contact Me</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-box"><div class="stat-number">2</div><div>Engineering Degrees</div></div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-box"><div class="stat-number">15+</div><div>Professional Certifications</div></div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-box"><div class="stat-number">12+</div><div>Years of Study</div></div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="400">
+                <div class="stat-box"><div class="stat-number">50+</div><div>Projects Completed</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Education Section -->
+<section id="education" class="section section-alt">
+    <div class="container">
+        <div class="text-center" data-aos="fade-up">
+            <h2 class="section-title">Higher Education</h2>
+            <p class="lead">Academic qualifications that shape my engineering perspective</p>
+        </div>
+        <div class="row mt-5 g-4">
+            <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+                <div class="education-card" style="display:flex; gap:1rem; align-items:center;">
+                    <img src="yona-graduation.jpg" alt="Master's Degree" style="width:120px; height:120px; object-fit:cover; border-radius:12px; border:2px solid var(--primary-cyan);">
+                    <div>
+                        <div class="education-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h3>Master's Degree</h3>
+                        <h4>Civil Engineering</h4>
+                        <p class="institution"><i class="fas fa-university me-2"></i> University of Khartoum, Sudan</p>
+                        <p class="description">Advanced studies in structural engineering, transportation systems, and project management. Specialized in infrastructure development and sustainable construction practices.</p>
+                        <span class="badge-year"><i class="fas fa-calendar-alt me-1"></i> Completed: 2022</span>
+                        <span class="badge-year ms-2"><i class="fas fa-trophy me-1"></i> Distinction</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                <div class="education-card">
+                    <div class="education-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>Bachelor's Degree</h3>
+                    <h4>Civil Engineering</h4>
+                    <p class="institution"><i class="fas fa-university me-2"></i> University of Juba, South Sudan</p>
+                    <p class="description">Comprehensive undergraduate studies in civil engineering fundamentals, including structural analysis, geotechnical engineering, transportation, and construction management.</p>
+                    <span class="badge-year"><i class="fas fa-calendar-alt me-1"></i> Completed: 2018</span>
+                    <span class="badge-year ms-2"><i class="fas fa-star me-1"></i> First Class Honors</span>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Key Areas of Study -->
+<section class="section">
+    <div class="container">
+        <div class="text-center" data-aos="fade-up">
+            <h2 class="section-title">Key Areas of Expertise</h2>
+            <p class="lead">Specialized knowledge in civil engineering disciplines</p>
+        </div>
+        <div class="row mt-5 g-4">
+            <div class="col-md-4" data-aos="flip-left" data-aos-delay="100">
+                <div class="education-card" style="text-align: center;">
+                    <div class="education-icon mx-auto">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h4>Structural Engineering</h4>
+                    <p class="description">Design and analysis of building structures, bridges, and infrastructure systems.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="flip-up" data-aos-delay="200">
+                <div class="education-card" style="text-align: center;">
+                    <div class="education-icon mx-auto">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <h4>Transportation Engineering</h4>
+                    <p class="description">Highway design, traffic engineering, and transportation planning.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="flip-right" data-aos-delay="300">
+                <div class="education-card" style="text-align: center;">
+                    <div class="education-icon mx-auto">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h4>Geotechnical Engineering</h4>
+                    <p class="description">Soil mechanics, foundation design, and ground improvement techniques.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Academic Timeline -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="text-center" data-aos="fade-up">
+            <h2 class="section-title">Academic Timeline</h2>
+            <p class="lead">Milestones in my engineering education</p>
+        </div>
+        <div class="row justify-content-center mt-5">
+            <div class="col-lg-8" data-aos="fade-up">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>Master's Degree in Civil Engineering</h4>
+                        <p><i class="fas fa-university me-2"></i> University of Khartoum, Sudan</p>
+                        <p class="text-muted">Advanced studies in structural engineering, transportation systems, and sustainable infrastructure development.</p>
+                        <small class="text-success">2020 - 2022</small>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Bachelor's Degree in Civil Engineering</h4>
+                        <p><i class="fas fa-university me-2"></i> University of Juba, South Sudan</p>
+                        <p class="text-muted">Comprehensive foundation in civil engineering principles, structural analysis, and construction management.</p>
+                        <small class="text-success">2014 - 2018</small>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Secondary Education</h4>
+                        <p><i class="fas fa-school me-2"></i> Juba Secondary School, South Sudan</p>
+                        <p class="text-muted">Completed secondary education with excellence in mathematics and physics, laying foundation for engineering studies.</p>
+                        <small class="text-success">2010 - 2013</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Certifications Section -->
+<section class="section">
+    <div class="container">
+        <div class="text-center" data-aos="fade-up">
+            <h2 class="section-title">Professional Certifications</h2>
+            <p class="lead">Continuous learning and skill development</p>
+        </div>
+        <div class="row mt-5 g-3">
+            <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="100">
+                <div class="cert-card">
+                    <i class="fas fa-hard-hat"></i>
+                    <h4>PE License</h4>
+                    <p>South Sudan Engineering Council</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="150">
+                <div class="cert-card">
+                    <i class="fas fa-cogs"></i>
+                    <h4>AutoCAD Professional</h4>
+                    <p>Autodesk Certified</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="200">
+                <div class="cert-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Project Management</h4>
+                    <p>PMI Certified</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="250">
+                <div class="cert-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Safety Management</h4>
+                    <p>OSHA Certified</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="300">
+                <div class="cert-card">
+                    <i class="fas fa-building"></i>
+                    <h4>Structural Analysis</h4>
+                    <p>SAP2000 Expert</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="350">
+                <div class="cert-card">
+                    <i class="fas fa-road"></i>
+                    <h4>Highway Design</h4>
+                    <p>Civil 3D Certified</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="400">
+                <div class="cert-card">
+                    <i class="fas fa-search"></i>
+                    <h4>Geotechnical</h4>
+                    <p>Foundation Design</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="450">
+                <div class="cert-card">
+                    <i class="fas fa-leaf"></i>
+                    <h4>Sustainable Design</h4>
+                    <p>Green Building</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Academic Achievements -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="text-center" data-aos="fade-up">
+            <h2 class="section-title">Academic Achievements</h2>
+            <p class="lead">Recognition and honors</p>
+        </div>
+        <div class="row mt-5 g-4">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-box">
+                    <i class="fas fa-trophy fa-2x mb-3" style="color: var(--primary-cyan);"></i>
+                    <div class="stat-number">First Class</div>
+                    <div>Bachelor's Degree Honors</div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-box">
+                    <i class="fas fa-medal fa-2x mb-3" style="color: var(--primary-cyan);"></i>
+                    <div class="stat-number">Distinction</div>
+                    <div>Master's Degree</div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-box">
+                    <i class="fas fa-award fa-2x mb-3" style="color: var(--primary-cyan);"></i>
+                    <div class="stat-number">Best Project</div>
+                    <div>Engineering Thesis Award</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="section">
+    <div class="container">
+        <div class="row justify-content-center text-center" data-aos="zoom-in">
+            <div class="col-lg-8">
+                <h2 class="section-title">Lifelong Learning</h2>
+                <p class="lead">Committed to continuous growth and professional development</p>
+                <p class="mb-4">I believe engineering excellence comes from constant learning. Always staying updated with the latest technologies and methodologies.</p>
+                <a href="contact.html" class="btn-primary-custom btn-lg">Let's Connect</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer mt-4">
+    <div class="container">
+        <div class="mb-4">
+            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p>© 2026 Eng. Yona Martin | KOSA Ltd — Engineering Tomorrow's Africa</p>
+        <p class="small text-muted">Open for all engineering challenges — Let's build resilience.</p>
+    </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/+211920141949" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+    AOS.init({ duration: 800, once: false, mirror: true, offset: 50 });
+    
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 50) navbar.classList.add('scrolled');
+        else navbar.classList.remove('scrolled');
+    });
+    
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    body.setAttribute('data-theme', savedTheme);
+    
+    function updateToggleIcon() {
+        const icon = themeToggle.querySelector('i');
+        if (body.getAttribute('data-theme') === 'light') {
+            icon.className = 'fas fa-moon';
+        } else {
+            icon.className = 'fas fa-sun';
+        }
+    }
+    updateToggleIcon();
+    
+    themeToggle.addEventListener('click', () => {
+        const currentTheme = body.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        body.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        updateToggleIcon();
+    });
+</script>
+</body>
+</html>
